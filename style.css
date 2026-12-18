@@ -11,32 +11,18 @@
   font-display: swap;
 }
 
-/* ---------- Colours ---------- */
+/* ---------- Colours: always dark ---------- */
 :root {
-  color-scheme: light dark;
-  --bg: #f4f7f6;
-  --surface: #ffffff;
-  --tint: #dcebe6;
-  --text: #12211d;
-  --muted: #50625c;
-  --line: #cfdad6;
-  --accent: #08705c;
-  --on-accent: #ffffff;
-  --panel: #07382f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1412;
-    --surface: #14201d;
-    --tint: #1b312b;
-    --text: #e6efec;
-    --muted: #9fb2ac;
-    --line: #2a3b36;
-    --accent: #5fd6b8;
-    --on-accent: #06231d;
-    --panel: #0a3029;
-  }
+  color-scheme: dark;
+  --bg: #0d0f12;
+  --surface: #171a1f;
+  --tint: #22272e;
+  --text: #f1f4f0;
+  --muted: #a3aba8;
+  --line: #30363e;
+  --accent: #c6f24e;
+  --on-accent: #161d02;
+  --panel: #171b20;
 }
 
 /* ---------- Base ---------- */
@@ -145,7 +131,7 @@ a:focus-visible {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  box-shadow: 0 24px 48px -20px rgb(4 40 33 / 0.35);
+  box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.35);
 }
 .shot-bar {
   padding: 8px 16px;
@@ -154,16 +140,13 @@ a:focus-visible {
   font-size: 0.875rem;
 }
 
-/* ---------- Urvai panel: always dark green ---------- */
+/* ---------- Urvai panel: slightly lighter than the page ---------- */
 .urvai {
-  --text: #eef7f4;
-  --muted: #a9c9c0;
-  --line: #2b5d52;
-  --accent: #7fe3c8;
-  --on-accent: #06231d;
-  --tint: #11493e;
-  --bg: #07382f;
-  --surface: #0d443a;
+  --bg: #171b20;
+  --surface: #222830;
+  --tint: #2b323b;
+  --muted: #aab3af;
+  --line: #394049;
   padding-block: 88px;
   background: var(--panel);
   color: var(--text);
@@ -305,14 +288,14 @@ main > section.split::before {
 
 /* Arrows: down between steps, right between groups */
 .flow ol > li + li::before, .flow > li + li::before {
-  content: "↓" / "";
+  content: "\2193" / "";
   position: absolute;
   color: var(--accent);
   font: 600 1.25rem/28px system-ui, sans-serif;
   text-align: center;
 }
 .flow ol > li + li::before { inset: -29px 0 auto; }
-.flow > li + li::before { content: "→" / ""; top: 50%; left: -56px; width: 56px; font-size: 1.75rem; }
+.flow > li + li::before { content: "\2192" / ""; top: 50%; left: -56px; width: 56px; font-size: 1.75rem; }
 
 .decisions h3 + p { margin: 10px 0 36px; }
 .decisions p:last-child { margin-bottom: 0; }
@@ -346,7 +329,7 @@ footer { padding-block: 72px 96px; }
   .card.wide { gap: 0; }
   .hero { gap: 32px; padding-block: 40px 64px; }
   .flow { grid-template-columns: 1fr; gap: 44px; }
-  .flow > li + li::before { content: "↓" / ""; top: -36px; left: 0; width: 100%; }
+  .flow > li + li::before { content: "\2193" / ""; top: -36px; left: 0; width: 100%; }
   .urvai, main > section.wrap { padding-block: 64px; }
   .numbers { grid-template-columns: 1fr 1fr; margin-top: 48px; }
   .split { grid-template-columns: 1fr; gap: 24px; }
