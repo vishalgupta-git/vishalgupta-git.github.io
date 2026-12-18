@@ -1,13 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vishal Gupta</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishal Gupta · AI Engineer (GenAI + Computer Vision)</title>
+  <meta name="description" content="I build AI systems, measure them and run them in production. Maker of Urvai, which turns audio, video and documents into notes. Open to full-time, contract and freelance work.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vishalgupta-git.github.io/">
+  <meta property="og:title" content="Vishal Gupta · AI Engineer (GenAI + Computer Vision)">
+  <meta property="og:description" content="I build AI systems, measure them and run them in production.">
+  <meta property="og:image" content="https://vishalgupta-git.github.io/images/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vishal Gupta, AI Engineer, beside a screenshot of Urvai flashcards">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://vishalgupta-git.github.io/">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
+<nav class="menu wrap" aria-label="Main">
+  <a class="menu-name" href="#top">Vishal Gupta</a>
+  <ul>
+    <li><a href="#urvai">Urvai</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div>
     <h1>Vishal Gupta</h1>
+    <p class="role">AI Engineer (GenAI + Computer Vision)<br>Lucknow, India</p>
+  </div>
+  <div>
+    <p class="lead">I build AI systems, measure them and run them in production.</p>
+    <p>Open to full-time, contract and freelance work, remote or with relocation.</p>
+    <ul class="buttons">
+      <li><a class="button primary" href="mailto:vishalgupta0247@gmail.com">Email me</a></li>
+      <li><a class="button" href="https://www.linkedin.com/in/vishal-gupta-link">LinkedIn</a></li>
+      <li><a class="button" href="https://github.com/vishalgupta-git">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="urvai" aria-labelledby="urvai">
+    <div class="wrap">
+      <div class="urvai-top">
+        <div>
+          <h2 id="urvai">Urvai</h2>
+          <p class="meta">Founder and only developer<br>Mar 2026 – present</p>
+          <p>Urvai turns audio, video, PDFs, scanned documents and YouTube links into notes, summaries and transcripts.</p>
+          <p>Speech recognition and OCR run on my own GPU, and OpenAI writes the structured output. I built the whole app and host it on my own server.</p>
+          <ul class="buttons">
+            <li><a class="button primary" href="https://urvai.in">Visit Urvai</a></li>
+            <li><a class="button" href="urvai.html">How I built it</a></li>
+            <li><a class="button" href="https://urvai.in/#how-it-works">How it works</a></li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <div class="shot-bar">urvai.in</div>
+          <img src="images/urvai-study-guide.webp" width="996" height="800" loading="lazy" alt="A study guide made by Urvai, with a topic list and reading progress beside the text">
+        </figure>
+      </div>
+      <dl class="numbers">
+        <div><dt>signups</dt><dd>204</dd></div>
+        <div><dt>people completed at least one job</dt><dd>60</dd></div>
+        <div><dt>of 140 jobs succeeded</dt><dd>~99%</dd></div>
+        <div><dt>faster than real time for transcription</dt><dd>~12×</dd></div>
+      </dl>
+      <p class="note">Measured 18 December 2026, with my own account excluded.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <div class="cards">
+
+      <article class="card wide">
+        <div class="visual receipt">
+          <img src="images/papertrail-receipt.webp" width="576" height="774" loading="lazy" alt="Photo of a crumpled shop receipt for one cinnamon sugar item, with a printed total of 17,000">
+          <dl class="reading">
+            <div><dt>Total PaperTrail read</dt><dd>17,000</dd></div>
+            <div><dt>Total on the receipt</dt><dd>17,000</dd></div>
+            <div><dt>Time on a CPU</dt><dd>66 s</dd></div>
+          </dl>
+        </div>
+        <div class="card-text">
+          <h3>PaperTrail</h3>
+          <p class="result"><strong>15 of 18</strong> test receipt totals read correctly</p>
+          <p>Turns a photo of a receipt into validated JSON, running fully on your own machine with Qwen2.5-VL, Pydantic and FastAPI. It scored 83%, against 55% when OCR text was passed to an LLM.</p>
+          <p class="limit"><strong>Limit:</strong> a receipt takes about 113 seconds on a CPU.</p>
+          <p class="card-links"><a href="https://github.com/vishalgupta-git/PaperTrail">PaperTrail code</a></p>
+          <p class="credit">Receipt: <a href="https://huggingface.co/datasets/naver-clova-ix/cord-v2">CORD-v2</a> by Naver Clova, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="visual answer">
+          <p class="question">How do I correct zinc deficiency in sugarcane?</p>
+          <p>Soil: Zinc Sulphate 25 kg/ha<br>Foliar spray: 5 kg zinc sulphate + 2.5 kg lime in 1000 L of water/ha</p>
+          <p class="source">Source: Glimpses of Sugarcane Cultivation, page 62</p>
+        </div>
+        <div class="card-text">
+          <h3>Agritech</h3>
+          <p class="result"><strong>18 of 20</strong> English test questions matched to the right page</p>
+          <p>Answers sugarcane farming questions from government and research guides, with a focus on Uttar Pradesh, and shows the source passages. Runs locally with LangChain, ChromaDB, Ollama and FastAPI. Search finds the right page for 13 of 20 questions in Hindi; answers are in English only.</p>
+          <p class="limit"><strong>Limit:</strong> of 10 answers I checked by hand, 7 were correct, 1 was partly correct and 2 were wrong. It can give the wrong dose when search misses the page.</p>
+          <p class="card-links"><a href="https://github.com/vishalgupta-git/Agritech">Agritech code</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="visual">
+          <img src="images/gwenttracker-cards.webp" width="1126" height="516" loading="lazy" alt="GwentTracker listing missing Nilfgaard cards, including Assire var Anahid and Morteisen">
+        </div>
+        <div class="card-text">
+          <h3>GwentTracker</h3>
+          <p class="result"><strong>Live</strong> in the browser, nothing uploaded</p>
+          <p>Reads a Witcher 3 save file and shows which Gwent cards are missing and where to find them. Built with Svelte and tested with Playwright, with one fix merged from an outside contributor.</p>
+          <p class="card-links"><a href="https://vishalgupta-git.github.io/GwentTracker/">Open GwentTracker</a> <a href="https://github.com/vishalgupta-git/GwentTracker">GwentTracker code</a></p>
+          <p class="credit">Card art © CD Projekt Red. Unofficial fan project.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="work">
+    <h2 id="work">Work</h2>
+    <div>
+      <h3>UniConverge Technologies</h3>
+      <p class="meta">AI Engineer, Jun 2025 – May 2026</p>
+      <p>Joined as a Data Science Mentor, then moved to computer vision engineering on a surveillance project.</p>
+      <ul class="bullets">
+        <li>Live workstation monitoring went from about 8–10 FPS to 30 FPS by running YOLO only inside selected areas and moving database writes off the video thread.</li>
+        <li>CCTV face recognition on AWS (Kinesis Video Streams, YOLO, Rekognition, S3), with a FastAPI service for enrolling known faces.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <dl class="tools">
+      <div><dt>Backend</dt><dd>Python, FastAPI, PostgreSQL, Celery, Redis, Docker, AWS</dd></div>
+      <div><dt>GenAI</dt><dd>LangChain, RAG, OpenAI API, Ollama</dd></div>
+      <div><dt>Vision and speech</dt><dd>PyTorch, YOLO, OpenCV, WhisperX</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <h2 id="contact">Hiring, or have a project in mind?</h2>
+  <p><a class="email" href="mailto:vishalgupta0247@gmail.com">vishalgupta0247@gmail.com</a></p>
+  <ul class="buttons">
+    <li><a class="button" href="https://www.linkedin.com/in/vishal-gupta-link">LinkedIn</a></li>
+    <li><a class="button" href="https://github.com/vishalgupta-git">GitHub</a></li>
+  </ul>
+</footer>
+
 </body>
 </html>

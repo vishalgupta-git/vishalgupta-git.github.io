@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I built Urvai · Vishal Gupta</title>
+  <meta name="description" content="The architecture, decisions and measured results behind Urvai, which turns audio, video and documents into notes, summaries and transcripts.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vishalgupta-git.github.io/urvai.html">
+  <meta property="og:title" content="How I built Urvai · Vishal Gupta">
+  <meta property="og:description" content="The architecture, decisions and measured results behind Urvai, which turns audio, video and documents into notes, summaries and transcripts.">
+  <meta property="og:image" content="https://vishalgupta-git.github.io/images/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vishal Gupta, AI Engineer, beside a screenshot of Urvai flashcards">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://vishalgupta-git.github.io/urvai.html">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="menu wrap" aria-label="Main">
+  <a class="menu-name" href="index.html">Vishal Gupta</a>
+  <ul>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <header class="urvai">
+    <div class="wrap urvai-top">
+      <div>
+        <h1>How I built Urvai</h1>
+        <p class="lead">Urvai turns audio, video, PDFs, scanned documents and YouTube links into notes, summaries and transcripts.</p>
+        <p>I'm the founder and only developer. I started in March 2026 and launched in April 2026. The code is private, so this page explains how it works.</p>
+        <ul class="buttons">
+          <li><a class="button primary" href="https://urvai.in">Visit Urvai</a></li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">urvai.in</div>
+        <img src="images/urvai-flashcards.webp" width="1008" height="800" alt="Urvai showing a set of 30 flashcards, each with a question about auto regressive models">
+      </figure>
+    </div>
+  </header>
+
+  <section class="wrap" aria-labelledby="flow">
+    <h2 id="flow">From upload to result</h2>
+    <p class="intro">Long work never runs inside the web request. FastAPI puts a job in a queue, and a worker picks it up.</p>
+    <ol class="flow">
+      <li>
+        <h3>Request arrives</h3>
+        <ol>
+          <li>Browser</li>
+          <li>Cloudflare Tunnel</li>
+          <li>Nginx</li>
+          <li>FastAPI</li>
+        </ol>
+      </li>
+      <li>
+        <h3>Job runs</h3>
+        <ol>
+          <li>Redis queue</li>
+          <li class="workers">Celery workers
+            <ul>
+              <li><strong>Speech and OCR</strong> on my GPU: WhisperX, pyannote (who is speaking), EasyOCR (English and Hindi)</li>
+              <li><strong>Text</strong> with OpenAI, through LangChain</li>
+            </ul>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <h3>Result is saved</h3>
+        <ol>
+          <li>PostgreSQL</li>
+          <li>Result page</li>
+        </ol>
+      </li>
+    </ol>
+    <p>Everything except OpenAI and Cloudflare runs in Docker on my own Proxmox server. Payments go through Razorpay, with signed webhooks, protection against duplicates, and an alert when a payment isn't credited.</p>
+  </section>
+
+  <section class="wrap split" aria-labelledby="decisions">
+    <h2 id="decisions">Three decisions</h2>
+    <div class="decisions">
+      <h3>Speech-to-text on my own GPU</h3>
+      <p>I chose this over a speech API for privacy and cost. Recordings are transcribed on my own machine, and I don't pay an API for each one.</p>
+      <h3>A job queue for long work</h3>
+      <p>I have one GPU with 8 GB of memory. Too many jobs at once could choke it, so a queue was necessary.</p>
+      <h3>Self-hosting on Proxmox</h3>
+      <p>Cost and privacy again. I also wanted the experience of running a product on my own server.</p>
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="results">
+    <h2 id="results">Measured results</h2>
+    <div>
+      <dl class="results">
+        <div><dt>Signups</dt><dd>204</dd></div>
+        <div><dt>People who completed at least one job</dt><dd>60</dd></div>
+        <div><dt>Jobs that succeeded, out of 140</dt><dd>~99%</dd></div>
+        <div><dt>YouTube video processed</dt><dd>~100 hours</dd></div>
+        <div><dt>Transcription speed, against real time</dt><dd>~12× faster</dd></div>
+        <div><dt>Median time for a text job</dt><dd>13 s</dd></div>
+        <div><dt>API p95 latency over 30 days</dt><dd>62 ms</dd></div>
+      </dl>
+      <p class="note">Measured 18 December 2026, with my own account excluded. API latency covers all traffic.</p>
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="next">
+    <h2 id="next">What I'd improve next</h2>
+    <div>
+      <p class="next">Some outputs come out shorter than they should. Making those more complete is what I'd work on next.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <h2 id="contact">Hiring, or have a project in mind?</h2>
+  <p><a class="email" href="mailto:vishalgupta0247@gmail.com">vishalgupta0247@gmail.com</a></p>
+  <ul class="buttons">
+    <li><a class="button" href="https://www.linkedin.com/in/vishal-gupta-link">LinkedIn</a></li>
+    <li><a class="button" href="https://github.com/vishalgupta-git">GitHub</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
